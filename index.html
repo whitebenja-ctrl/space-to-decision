@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Space to Decision</title>
+<meta name="claude:search" content="The website of Space to Decision, an Earth-observation and GeoAI practice led by geographer Benjamin White. It sets out four client goals and a library of applications, then five case studies illustrated with real Sentinel-2 satellite images, a before-and-after wildfire slider, links to ArcGIS StoryMaps and live map embeds. White pages, dark river green and a burn-scar crimson accent. A consultancy-style professional portfolio.">
+<meta name="description" content="Space to Decision applies Earth observation and GeoAI to the places where decisions land. Risk models, forest and carbon evidence, space-application design and geospatial capability, led by Benjamin White, FRGS.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Schibsted+Grotesk:wght@400;500;700;800&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0e1815);--ink:light-dark(#12201b,#e7eeea);--soft:light-dark(#55635d,#a3b3ac);--deep:#12201b;--red:light-dark(#b0143a,#ff6b8b);--redbg:#b0143a;--tint:light-dark(#f1f4f2,#15231f);--rule:light-dark(#d3dbd7,#2a3b35)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.62 "Source Serif 4",Georgia,serif;overflow-x:clip}
+h1,h2,h3,h4,nav,.ui,figcaption,button,.btn{font-family:"Schibsted Grotesk",system-ui,sans-serif}
+h1,h2,h3{line-height:1.05;margin:0;letter-spacing:-.015em}
+p{margin:0 0 1em}
+a{color:inherit;text-underline-offset:3px;text-decoration-thickness:1px}
+a:focus-visible,button:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+img{max-width:100%;display:block}
+.w{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+nav{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--rule)}
+nav .w{display:flex;justify-content:space-between;align-items:center;gap:8px 20px;min-height:60px;flex-wrap:wrap;padding-block:8px}
+nav b{font-weight:800;font-size:18px}nav b span{color:var(--red)}
+nav div{display:flex;gap:6px 20px;flex-wrap:wrap;font-size:15px}nav a{text-decoration:none}nav a:hover{text-decoration:underline}
+.hero{position:relative;color:#fff;background:#12201b}
+.hero img{width:100%;height:min(86vh,760px);min-height:560px;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,20,16,.86) 0,rgba(10,20,16,.62) 42%,rgba(10,20,16,.05) 78%)}
+.hero .w{position:absolute;inset:0;z-index:1;display:flex;flex-direction:column;justify-content:center}
+.hero h1{font-size:clamp(38px,5.6vw,68px);font-weight:800;max-width:11.5em}
+.hero p{font-size:clamp(18px,1.6vw,21px);max-width:31em;margin:22px 0 28px;color:#e4ebe7}
+.hero figcaption{position:absolute;right:clamp(16px,4vw,40px);bottom:14px;z-index:1;font-size:13px;color:#e4ebe7;text-align:right;max-width:60%}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;min-height:46px;padding:11px 22px;font-weight:700;font-size:16px;text-decoration:none;border:2px solid currentColor;border-radius:2px;cursor:pointer;background:none;color:inherit}
+.btn.p{background:var(--redbg);border-color:var(--redbg);color:#fff}
+section{padding:clamp(56px,8vw,104px) 0}
+h2{font-size:clamp(30px,4.2vw,50px);font-weight:800;max-width:16em}
+.lede{font-size:20px;color:var(--soft);max-width:36em;margin:16px 0 44px}
+/* services */
+.svc{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:0;border-top:2px solid var(--ink)}
+.svc article{padding:30px 34px 34px 0;border-bottom:1px solid var(--rule)}
+.svc article:nth-child(odd){border-right:1px solid var(--rule)}.svc article:nth-child(even){padding-left:34px;padding-right:0}
+.svc h3{font-size:clamp(22px,2.4vw,29px);font-weight:700;margin-bottom:10px}
+.svc h4{font-size:14px;font-weight:700;color:var(--red);margin:0 0 8px}
+.svc ul{margin:10px 0 14px;padding-left:1.1em}.svc li{margin:3px 0}
+.svc .pf{font-family:"Schibsted Grotesk";font-size:15px;color:var(--soft)}.svc .pf a{color:var(--ink);font-weight:500}
+/* cases */
+.work{background:var(--tint)}
+.case{padding:56px 0;border-top:2px solid var(--ink)}
+.case:last-child{padding-bottom:0}
+.case header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 24px;align-items:end;margin-bottom:24px}
+.case h3{font-size:clamp(28px,3.6vw,44px);font-weight:800;max-width:17em}
+.case .m{font-family:"Schibsted Grotesk";font-size:15px;color:var(--soft);text-align:right;line-height:1.4}.case .m b{display:block;color:var(--red);font-size:17px}
+figure{margin:0}
+.fig{position:relative;background:var(--deep)}.fig img{width:100%;aspect-ratio:16/9;object-fit:cover}
+figcaption{font-size:14px;line-height:1.45;color:var(--soft);padding:10px 0 0;max-width:62em}
+.beats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;margin:32px 0 8px}
+.beats h4{font-size:15px;font-weight:700;margin:0 0 6px;padding-top:10px;border-top:3px solid var(--ink)}
+.beats div:last-child h4{border-color:var(--red);color:var(--red)}
+.beats p{font-size:17px;line-height:1.55;margin:0}
+.links{display:flex;flex-wrap:wrap;gap:10px 14px;margin-top:26px;font-family:"Schibsted Grotesk";font-size:15px;align-items:center}
+.links .btn{min-height:44px;font-size:15px;padding:9px 16px;border-width:1.5px}
+.live{margin-top:18px;display:none;border:1px solid var(--rule);background:var(--bg)}
+.live.on{display:block}.live iframe{display:block;width:100%;height:min(78vh,720px);border:0}
+.live p{margin:0;padding:18px 20px;font-family:"Schibsted Grotesk";font-size:15px}
+/* swipe */
+.swipe{position:relative;overflow:hidden;background:var(--deep);--x:50%}
+.swipe img{width:100%;aspect-ratio:16/9;object-fit:cover}
+.swipe .top{position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--x)) 0 0)}
+.swipe .bar{position:absolute;top:0;bottom:0;left:var(--x);width:2px;background:#fff;transform:translateX(-1px);pointer-events:none}
+.swipe .bar::after{content:"";position:absolute;top:50%;left:50%;width:40px;height:40px;border-radius:50%;background:#fff;transform:translate(-50%,-50%);box-shadow:0 1px 6px rgba(0,0,0,.4)}
+.swipe input{position:absolute;inset:0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.swipe span{position:absolute;bottom:12px;font:700 13px "Schibsted Grotesk";color:#fff;background:rgba(10,20,16,.75);padding:4px 10px;pointer-events:none}
+.swipe .l{left:12px}.swipe .r{right:12px}
+pre{margin:0;background:var(--deep);color:#d7e4de;padding:26px 28px;font:14px/1.55 ui-monospace,Menlo,Consolas,monospace;overflow-x:auto}
+pre i{color:#ff8fa7;font-style:normal}pre u{color:#9bd1b9;text-decoration:none}
+/* more */
+.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;border-top:2px solid var(--ink)}
+.more a{display:block;padding:18px 0;border-bottom:1px solid var(--rule);text-decoration:none}
+.more b{font:700 19px/1.25 "Schibsted Grotesk";display:block}.more a:hover b{text-decoration:underline}
+.more span{font-size:16px;color:var(--soft);line-height:1.45;display:block;margin-top:4px}
+/* steps */
+.steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:28px;counter-reset:s;list-style:none;padding:0;margin:0}
+.steps li{counter-increment:s;border-top:2px solid var(--ink);padding-top:14px}
+.steps li::before{content:counter(s);font:800 44px/1 "Schibsted Grotesk";color:var(--red);display:block;margin-bottom:10px}
+.steps b{font:700 19px "Schibsted Grotesk";display:block;margin-bottom:6px}.steps p{font-size:17px;margin:0}
+/* about */
+.about{background:var(--deep);color:#e7eeea}.about h2{color:#fff}
+.about .g{display:grid;grid-template-columns:minmax(0,260px) minmax(0,1fr) minmax(0,320px);gap:48px;align-items:start}
+.about img{width:100%;aspect-ratio:1;object-fit:cover}
+.about .cr{font-family:"Schibsted Grotesk";font-size:15px;list-style:none;padding:0;margin:0}.about .cr li{padding:9px 0;border-bottom:1px solid #2f433c}
+.about blockquote{margin:24px 0 0;padding-left:18px;border-left:3px solid #ff6b8b;font-style:italic}
+.about cite{display:block;font:14px "Schibsted Grotesk";font-style:normal;color:#a3b3ac;margin-top:6px}
+.hist{margin-top:48px;border-top:1px solid #2f433c;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0 40px;font-family:"Schibsted Grotesk";font-size:15px}
+.hist div{padding:12px 0;border-bottom:1px solid #2f433c;line-height:1.4}.hist b{color:#ff8fa7;font-weight:500;display:block}.hist span{color:#a3b3ac;display:block}
+.contact h2{max-width:14em}.contact p{max-width:34em;font-size:20px;margin:18px 0 26px}
+footer{border-top:1px solid var(--rule);padding:24px 0 40px;font:14px/1.5 "Schibsted Grotesk";color:var(--soft)}
+
+.pays{background:var(--deep);color:#e7eeea}.pays h2{color:#fff;margin-bottom:36px}
+.pg{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:32px}
+.pg h3{font-size:22px;font-weight:700;color:#ff8fa7;margin-bottom:10px;padding-top:14px;border-top:2px solid #ff8fa7}.pg p{font-size:17px;margin:0}
+.note{font-style:italic;max-width:44em;margin:22px 0 0}
+.intro{font-size:20px;max-width:38em;margin:0 0 24px}
+.cycle{list-style:none;margin:0 0 28px;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;font-family:"Schibsted Grotesk"}
+.cycle li{padding:16px 18px 18px;background:var(--bg);border:1px solid var(--rule);border-left-width:0;position:relative}
+.cycle li:first-child{border-left-width:1px}
+.cycle li:not(:last-child)::after{content:"";position:absolute;right:-9px;top:22px;width:16px;height:16px;background:inherit;border-top:1px solid var(--rule);border-right:1px solid var(--rule);transform:rotate(45deg);z-index:1}
+.cycle b{display:block;font-size:18px}.cycle span{display:block;font-size:14px;color:var(--red);font-weight:500;margin:2px 0 8px}
+.cycle p{font:16px/1.5 "Source Serif 4",serif;margin:0}
+.cycle .on{background:var(--redbg);color:#fff;border-color:var(--redbg)}.cycle .on span{color:#ffd0da}.cycle .on::after{border-color:var(--redbg)}
+.cvg{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,2fr);gap:56px}
+.cvg h3{font-size:22px;font-weight:700;border-bottom:2px solid var(--ink);padding-bottom:8px;margin:0 0 4px}
+.cvg div>h3:not(:first-child){margin-top:36px}
+.cvr{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:14px;padding:14px 0;border-bottom:1px solid var(--rule)}
+.cvr b{font:500 15px "Schibsted Grotesk";color:var(--red);padding-top:4px}.cvr p{margin:0;font:700 18px/1.3 "Schibsted Grotesk"}.cvr span{display:block;font:17px/1.5 "Source Serif 4",serif;color:var(--soft);margin-top:4px}
+.cvl{list-style:none;padding:0;margin:0}.cvl li{padding:10px 0;border-bottom:1px solid var(--rule);font-size:17px}
+.about .g{grid-template-columns:minmax(0,220px) minmax(0,1fr) minmax(0,340px)}
+/* lifecycle */
+.life{background:var(--tint)}
+.life h2{max-width:18em}
+.lc{--g:28px;font-family:"Schibsted Grotesk",system-ui,sans-serif;margin-top:8px}
+.lc ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--g)}
+.lc li{position:relative;background:var(--bg);border:1px solid var(--rule);border-top:3px solid var(--ink);padding:18px 20px 18px}
+.lc li b{display:block;font-size:20px;line-height:1.2;margin-bottom:8px}.lc li b i{font-style:normal;color:var(--red);margin-right:8px}
+.lc li p{font:17px/1.5 "Source Serif 4",Georgia,serif;margin:0 0 12px}
+.lc li span{display:block;font-size:14px;line-height:1.4;color:var(--soft);border-top:1px solid var(--rule);padding-top:10px}.lc li span em{font-style:normal;font-weight:700;color:var(--ink)}
+.lc li:not(:last-child)::after{content:"";position:absolute;right:calc(var(--g)/-2 - 6px);top:50%;width:10px;height:10px;border-top:2px solid var(--soft);border-right:2px solid var(--soft);transform:translateY(-50%) rotate(45deg)}
+.lc li.qc{border-color:var(--red);border-top-color:var(--red)}.lc li.qc b{color:var(--red)}
+.lc .loop,.lc .pass{position:relative;margin:0 calc((100% - 2*var(--g))/6);font-size:15px;font-weight:500;color:var(--soft)}
+.lc .loop{height:38px;border:2px solid var(--soft);border-bottom:0;margin-top:22px}
+.lc .loop span{position:absolute;top:-12px;left:50%;transform:translateX(-50%);background:var(--tint);padding:0 12px;white-space:nowrap}
+.lc .loop::after,.lc .pass::after{content:"";position:absolute;left:-6px;bottom:1px;width:10px;height:10px;border-right:2px solid var(--soft);border-bottom:2px solid var(--soft);transform:rotate(45deg)}
+.lc .pass{height:52px}
+.lc .pass::before{content:"";position:absolute;inset:0 -2px 50% auto;border-right:2px solid var(--soft)}
+.lc .pass i{position:absolute;inset:50% -2px 0 -2px;border-top:2px solid var(--soft);border-left:2px solid var(--soft)}
+.lc .pass span{position:absolute;top:calc(50% - 12px);left:50%;transform:translateX(-50%);background:var(--tint);padding:0 12px;white-space:nowrap}
+.lc .ppl{margin:var(--g) 0 0;padding:14px 20px;border:1px solid var(--rule);background:var(--bg);text-align:center;font-size:16px}
+.lc .ppl b{font-weight:700}
+.std{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:32px;margin-top:44px}
+.std h3{font-size:20px;font-weight:700;padding-top:12px;border-top:2px solid var(--ink);margin-bottom:8px}.std p{font-size:17px;margin:0}
+@media(max-width:980px){.lc ol{grid-template-columns:minmax(0,1fr);gap:14px}.lc li:not(:last-child)::after{display:none}.lc .loop,.lc .pass{height:auto;border:0;margin:14px 0}.lc .loop::after,.lc .pass::after,.lc .pass::before,.lc .pass i{display:none}.lc .loop span,.lc .pass span{position:static;transform:none;padding:0;white-space:normal;display:block}.lc .loop{margin-top:0;order:2}.lc{display:flex;flex-direction:column}.lc .r1{order:1}.lc .pass{order:3}.lc .r2{order:4}.lc .ppl{order:5;margin-top:14px}.std{grid-template-columns:minmax(0,1fr);gap:24px}}
+[hidden]{display:none!important}
+@media(max-width:980px){.pg{grid-template-columns:repeat(2,minmax(0,1fr))}.cycle{grid-template-columns:repeat(2,minmax(0,1fr))}.cycle li:nth-child(3){border-left-width:1px}.cycle li:nth-child(n+3){border-top-width:0}.cycle li:nth-child(2)::after{display:none}.cvg{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:680px){.pg,.cycle{grid-template-columns:minmax(0,1fr)}.cycle li{border-left-width:1px}.cycle li+li{border-top-width:0}.cycle li::after{display:none}.cvr{grid-template-columns:minmax(0,1fr);gap:2px}}
+@media(max-width:980px){.beats,.steps{grid-template-columns:repeat(2,minmax(0,1fr))}.about .g{grid-template-columns:minmax(0,180px) minmax(0,1fr)}.about .g>div:last-child{grid-column:1/-1}.more,.hist{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:680px){body{font-size:17px}.svc{grid-template-columns:minmax(0,1fr)}.svc article,.svc article:nth-child(even),.svc article:nth-child(odd){padding:26px 0;border-right:0}.beats,.steps,.more,.hist,.about .g{grid-template-columns:minmax(0,1fr)}.case header{grid-template-columns:minmax(0,1fr)}.case .m{text-align:left}.hero::after{background:rgba(10,20,16,.72)}.hero figcaption{position:static;max-width:none;text-align:left;padding:10px 16px;background:#12201b;color:#e4ebe7;position:relative}.about img{max-width:180px}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style></head><body>
+<nav id="home-top"><div class="w"><b>Space <span>to</span> Decision</b><div><a href="#services">What we do</a><a href="#lifecycle">Utility networks</a><a href="#apps">Applications</a><a href="#work">Case studies</a><a href="#about">Who leads it</a><a href="#cv">CV</a><a href="#contact">Contact</a></div></div></nav>
+
+<figure class="hero">
+ <img src="img/hero-nola.jpg" alt="Satellite image of New Orleans, with the Mississippi River curving through the city below Lake Pontchartrain" fetchpriority="high">
+ <div class="w"><h1>Satellite evidence that holds up when someone checks.</h1>
+ <p>Space to Decision turns Earth observation and GeoAI into applications that work at the exact place your decision lands: a power line, a forest unit, a river intake. We build them for business and for a more sustainable Earth.</p>
+ <div class="btns ui"><a class="btn p" href="#contact">Describe your problem</a><a class="btn" href="#apps">See the applications</a></div></div>
+ <figcaption>New Orleans, home base, seen by Sentinel-2 on 27 November 2025. Contains modified Copernicus Sentinel data.</figcaption>
+</figure>
+
+<main id="home">
+<section id="services"><div class="w">
+ <h2>What are you trying to do?</h2>
+ <p class="lede">Most clients arrive with one of four goals. For each, we bring applications that already work somewhere else and fit them to your place, your data and your deadline.</p>
+ <div class="svc">
+  <article><h4>Price a risk</h4><h3>Know which assets fail first, and why</h3>
+   <p>You run a grid, a water system or an insured portfolio, and a storm, flood or fire is coming. We build models that score each asset and show the physics behind the score, so your engineers and your regulator can question it.</p>
+   <p class="pf">Applied in: <a href="#grid">power-line failure risk, New Orleans</a></p></article>
+  <article><h4>Prove a claim</h4><h3>Put measurement behind an environmental promise</h3>
+   <p>You certify forests, sell carbon or biodiversity credits, or must show a supply chain is deforestation-free. We design the indicators, map the evidence and document the method so it passes an audit.</p>
+   <p class="pf">Applied in: <a href="#fsc">natural forest versus plantation for FSC</a>, <a href="#iguacu">Iguaçu monitoring</a></p></article>
+  <article><h4>Commercialise a space application</h4><h3>Take an idea from satellite data to a funded service</h3>
+   <p>You have a capability and need a market, a pilot and a funder. We design the service, its data architecture and its user base, and write the bid for ESA, Copernicus, NASA, USAID or UN programmes.</p>
+   <p class="pf">Applied in: <a href="#wildfire">a wildfire service proposal to ESA</a></p></article>
+  <article><h4>Build a capability</h4><h3>Stand up geospatial work that outlasts the project</h3>
+   <p>Your organisation needs a strategy, a data hub, standards and trained people, not another one-off map. We write the strategy, set the governance and train the team until they run it themselves.</p>
+   <p class="pf">Applied in: FSC's EO Strategy 2025 to 2027 and data hub, <a href="#nasa">NASA's metadata standards</a>, and <a href="#lifecycle">the utility-network data lifecycle</a></p></article>
+ </div>
+</div></section>
+
+<section class="pays"><div class="w">
+ <h2>What clients get beyond the map</h2>
+ <div class="pg">
+  <div><h3>Money found</h3><p>At the Forest Stewardship Council, the EO programme came with $500K in co-financing that Benjamin secured from NGOs, AI firms and government agencies.</p></div>
+  <div><h3>Teams led</h3><p>He set geospatial strategy for a certifier working in more than 80 countries, directed the geospatial group at a development contractor, and has trained more than 30 partner organisations.</p></div>
+  <div><h3>New angles</h3><p>He has paired satellite imagery with community interviews in a single model, and used game theory to test when transparency protects forest stewards and when it endangers them.</p></div>
+  <div><h3>Work that sells</h3><p>He made ME&amp;A an Esri Business Partner, helped NASA and USAID's SERVIR programme shift from one-off products to services, and wrote a commercial space-application pilot for ESA.</p></div>
+ </div>
+</div></section>
+
+<section id="lifecycle" class="life"><div class="w">
+ <h2>An end-to-end data lifecycle for geospatial utility networks</h2>
+ <p class="lede">From the pole or the pipe to the asset register, every record moves through the same six stages, and its metadata travels with it. The lifecycle follows ISO 19115 for metadata and lineage and ISO 19157 for data quality, so anything your engineers or your regulator see can be traced back to the crew, the sensor and the check that produced it.</p>
+ <div class="lc">
+  <p class="loop"><span>Fails: the flag list goes back to the field crew</span></p>
+  <ol class="r1">
+   <li><b><i>1</i>Field capture</b><p>Lidar, imagery, ground-penetrating radar and thermal surveys, with inspection forms and photos from the crew.</p><span><em>Metadata:</em> who captured it, when, with which sensor and method</span></li>
+   <li><b><i>2</i>Schema and rules</b><p>A data dictionary with domains and required fields, and one agreed coordinate system and vertical datum.</p><span><em>Metadata:</em> content and reference-system information, ISO 19115</span></li>
+   <li class="qc"><b><i>3</i>Automated QC</b><p>Scripted checks on geometry, domains, network topology, point density and duplicates, with a report for every delivery.</p><span><em>Metadata:</em> a data quality report by ISO 19157 element</span></li>
+  </ol>
+  <p class="pass"><i></i><span>Passes: only checked data enters the record</span></p>
+  <ol class="r2" start="4">
+   <li><b><i>4</i>Versioned record</b><p>Data moves from staging to published layers, with versions and an audit trail of who changed what.</p><span><em>Metadata:</em> lineage and process steps, ISO 19115</span></li>
+   <li><b><i>5</i>Client delivery</b><p>Portal views, web maps, dashboards and exports, each carrying its quality report.</p><span><em>Metadata:</em> distribution, constraints and maintenance information</span></li>
+   <li><b><i>6</i>Client decisions</b><p>Asset register updates, work orders and vegetation trim cycles, made on data whose history is known.</p><span><em>Metadata:</em> the record a regulator or auditor can follow back</span></li>
+  </ol>
+  <p class="ppl"><b>People under every stage:</b> documented workflows, training and analyst review.</p>
+ </div>
+ <div class="std">
+  <div><h3>Standards from the start</h3><p>The quality checks are organised by ISO 19157 element: completeness, logical consistency, positional accuracy, thematic accuracy and temporal quality. The standard decides what gets tested, and the same structure reports the result.</p></div>
+  <div><h3>One record, start to finish</h3><p>Metadata is written at capture and added to at each stage, so the published layer still knows its crew, sensor, checks and edits. Nothing has to be reconstructed for an audit.</p></div>
+  <div><h3>Where it comes from</h3><p>Benjamin co-wrote the <a href="#nasa">ISO 19115-2 extensions adopted across NASA's Earth Science Data Systems</a>, and has run field data programmes on Esri Survey123 in Indonesia, Jamaica and Rwanda.</p></div>
+ </div>
+</div></section>
+
+<section id="apps"><div class="w">
+ <h2>Applications you can put to work</h2>
+ <p class="lede">Each of these exists today as an interactive StoryMap or a live tool. Open one, then tell us where you would point it.</p>
+ <div class="more">
+  <a href="https://storymaps.arcgis.com/stories/4567784e3f24490eb7f3e3d0d63455ab"><b>Power-line failure risk</b><span>Scores every line segment before a storm from radar, wind, soil and canopy data. Built for New Orleans.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/853e06056748482dbff70716fa7c2e04"><b>Whole-forest assessment</b><span>Sorts every pixel into six ecological zones and separates natural forest from oil palm. Built for Jambi, Sumatra.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/9842100908714f1a9a45a2d8041f1960"><b>Deforestation-regulation risk</b><span>Measures tree-cover loss against a natural-forest baseline for EUDR. Built for FSC.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/6c3f839c4e154ca98839b55879055761"><b>Forest carbon and REDD+</b><span>Maps carbon stock and loss to support carbon-market verification. Cambodia, Canada and Rwanda.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/58d6de17315e45d8bd1218e250c073a3"><b>Peatland restoration</b><span>Tracks fire, drainage and regrowth on peat with radar and time series. Jambi, Indonesia.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/21990ed529084151bbef48370782cc4f"><b>Habitat and biodiversity</b><span>From jaguar corridors at Iguaçu to lidar that finds python nesting sites in the Everglades.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/6a783429f6b5443fb4f5332a0c8eeaf8"><b>Water stewardship</b><span>Water balance and watershed tracing for corporate water risk, down to New Orleans.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/7c61033f8b474ca393e5d00bf7a81670"><b>Migration drivers</b><span>Combines drought, cropland, extortion and food insecurity to explain migration from Guatemala.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/dd50b02844714c418fa4a79c9a8b3596"><b>Development decision support</b><span>Dashboards for health, education and livelihoods programmes in Bangladesh and Rwanda.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/64ccd636ea8e40c192940572fed0e35f"><b>Certification in fragile states</b><span>Thousands of simulations to find the safest disclosure strategy for forest stewards.</span></a>
+  <a href="https://storymaps.arcgis.com/stories/85523dff14084d8ba33ecc7b2a6c554c"><b>Crime and rule of law</b><span>Crime and court capacity mapped by parish in Jamaica.</span></a>
+  <a href="https://storymaps.arcgis.com/collections/6584a873b02d4d7c85a55b36fac6c665"><b>The full collection</b><span>Every StoryMap, grouped into GeoAI, physical geography and human geography.</span></a>
+ </div>
+</div></section>
+
+<section id="work" class="work"><div class="w">
+ <h2>Case studies</h2>
+ <p class="lede">Five applications in depth. The images are real satellite data of each study area, and the links open the interactive maps behind the work.</p>
+
+ <article class="case" id="grid">
+  <header><h3>Which power lines fail first when the next storm hits New Orleans</h3><div class="m"><b>Price a risk</b>2025 to 2026</div></header>
+  <figure><div class="fig"><img loading="lazy" src="img/grid-uptown.jpg" alt="Satellite image of Uptown and Carrollton, New Orleans, inside the bend of the Mississippi River"></div>
+  <figcaption>Uptown, Carrollton and the Central Business District inside the river's crescent. Sentinel-2 true colour, 27 November 2025, 10 m resolution. Contains modified Copernicus Sentinel data.</figcaption></figure>
+  <div class="beats">
+   <div><h4>Problem</h4><p>After Hurricane Ida in 2021, outages lasted for weeks. Nothing told crews which line segments were most likely to fail before they were sent out.</p></div>
+   <div><h4>System</h4><p>A Google Earth Engine app that scores every segment. Sentinel-1 radar maps flooding, ERA5-Land gives wind, NASA SMAP gives soil saturation and Dynamic World gives tree canopy. ASCE 7-22 wind loading and HAZUS fragility curves turn those into a failure probability.</p></div>
+   <div><h4>Decision</h4><p>Which segments to harden before a storm, where to send crews first afterwards, and which wooden poles to replace with steel.</p></div>
+   <div><h4>Result</h4><p>A working app with live analysis, scenario modelling and an audit tab, sorting every segment into high, medium or low risk.</p></div>
+  </div>
+  <p class="note">Benjamin describes this work as bringing “federal-grade methodology to local infrastructure challenges”: FEMA and ASCE engineering standards applied street by street.</p>
+  <div class="links"><a class="btn" href="https://storymaps.arcgis.com/stories/4567784e3f24490eb7f3e3d0d63455ab">Read the StoryMap: NOLA Utility Resilience</a><button class="btn" data-live="https://nola-geoai-resilience.projects.earthengine.app/view/nola-resilience" data-t="Power-line risk app">Load the live risk app here</button><a href="https://nola-geoai-resilience.projects.earthengine.app/view/nola-resilience">or open it in a new tab</a></div>
+  <div class="live" aria-live="polite"></div>
+ </article>
+
+ <article class="case" id="fsc">
+  <header><h3>Telling natural forest from plantation for a global certifier</h3><div class="m"><b>Prove a claim</b>Forest Stewardship Council, 2023 to 2025</div></header>
+  <figure><div class="fig"><img loading="lazy" src="img/jambi.jpg" alt="Satellite image of Jambi, Sumatra: a pale river winds past large rectangular oil-palm plantation blocks"></div>
+  <figcaption>Jambi Province, Sumatra. The Batanghari River runs past gridded oil-palm blocks cut into peat forest. Sentinel-2 true colour, 23 July 2025. Contains modified Copernicus Sentinel data.</figcaption></figure>
+  <div class="beats">
+   <div><h4>Problem</h4><p>FSC certifies forests in more than 80 countries. Under the EU Deforestation Regulation it has to show where natural forest is being degraded or replaced, and a simple forest or no-forest map cannot do that.</p></div>
+   <div><h4>System</h4><p>An EO strategy and data hub for FSC, plus two tools. One combines forest cover, connectivity, core area and NDVI to sort every pixel in Jambi into six ecological zones. The other measures tree-cover loss against a natural-forest baseline for EUDR risk.</p></div>
+   <div><h4>Decision</h4><p>Which forest units fall short of their reference sites, which regions carry degradation risk, and which claims are safe to register.</p></div>
+   <div><h4>Result</h4><p>FSC's EO Strategy 2025 to 2027 and its first Learning and Data Hub, $500K in co-financing, and training for more than 30 partner organisations.</p></div>
+  </div>
+  <div class="links"><a class="btn" href="https://storymaps.arcgis.com/stories/853e06056748482dbff70716fa7c2e04">Read the StoryMap: Holistic Forest Ecosystem Assessment</a><a class="btn" href="https://storymaps.arcgis.com/stories/9842100908714f1a9a45a2d8041f1960">Read the StoryMap: Forest Degradation Risk Assessment</a></div>
+  <div class="links"><button class="btn" data-live="https://esiindonesia.projects.earthengine.app/view/interactive-ecosystems-dashboard" data-t="Jambi ecosystems dashboard">Load the Jambi ecosystems dashboard</button><button class="btn" data-live="https://www.arcgis.com/apps/dashboards/0ed07d2f4e904c9f86ada03da7734ec7" data-t="Tree-cover loss and degradation risk dashboard">Load the degradation-risk dashboard</button></div>
+  <div class="live" aria-live="polite"></div>
+ </article>
+
+ <article class="case" id="wildfire">
+  <header><h3>Wildfire, from fuel map to recovery</h3><div class="m"><b>Commercialise a space application</b>ESA BASS proposal, with SIG-EMEA, 2025 to 2026</div></header>
+  <p class="intro">A fire is not one event. Each stage needs a different satellite and a different product, and a service only earns its keep if it covers the whole cycle.</p>
+  <ol class="cycle">
+   <li><b>Before the season</b><span>Sentinel-2</span><p>Fuel maps kept current, so planners know where a fire would run.</p></li>
+   <li><b>Ignition</b><span>Sentinel-3 SLSTR and VIIRS</span><p>Heat detections within hours, which trigger a forecast automatically.</p></li>
+   <li class="on"><b>Spread forecast</b><span>ECMWF weather ensembles</span><p>A probabilistic forecast for 0 to 14 days. This is the service the proposal designs.</p></li>
+   <li><b>After the fire</b><span>Sentinel-2 shortwave infrared</span><p>Burn severity and recovery, shown in the image below.</p></li>
+  </ol>
+  <figure><div class="swipe" id="sw"><img loading="lazy" src="img/fire-after.jpg" alt="Satellite image after the fires: large crimson burn scars across green hills"><div class="top"><img loading="lazy" src="img/fire-before.jpg" alt="The same hills before the fires, green and unburnt"></div><div class="bar"></div><span class="l">24 July 2025</span><span class="r">25 September 2025</span><input type="range" min="0" max="100" value="50" aria-label="Slide to compare before and after the fires"></div>
+  <figcaption>Drag to compare. Ourense, north-west Spain, before and after the fires of August 2025. Burnt ground shows crimson in this Sentinel-2 shortwave-infrared composite. The image illustrates the last stage of the cycle. It is not an output of the proposal. Contains modified Copernicus Sentinel data.</figcaption></figure>
+  <div class="beats">
+   <div><h4>Problem</h4><p>Fire services can see a fire once it has started. They have no routine forecast of where it will spread over the following two weeks.</p></div>
+   <div><h4>System</h4><p>A space-data design that links the stages above: detections start the model, current fuel maps feed it, and weather ensembles give a range of outcomes with probabilities.</p></div>
+   <div><h4>Decision</h4><p>Where to stage crews and equipment and which communities to warn first, ranked by probability.</p></div>
+   <div><h4>Result</h4><p>Benjamin wrote the full pilot-demonstration proposal as a consultant to SIG-EMEA: technical approach, workplan, user base and answers to ESA's evaluation questions. It is under ESA evaluation.</p></div>
+  </div>
+ </article>
+
+ <article class="case" id="iguacu">
+  <header><h3>Keeping watch over 185,000 hectares around Iguaçu</h3><div class="m"><b>Prove a claim</b>Rede-Verde Conservation Network, since 2009</div></header>
+  <figure><div class="fig"><img loading="lazy" src="img/iguacu.jpg" alt="Satellite image of Iguaçu National Park: dark unbroken forest with a razor-straight edge against a patchwork of farm fields"></div>
+  <figcaption>The edge of Iguaçu National Park, Brazil. Forest stops at the park boundary and farmland begins. Sentinel-2 true colour, 17 August 2025. Contains modified Copernicus Sentinel data.</figcaption></figure>
+  <div class="beats">
+   <div><h4>Problem</h4><p>Rangers and forest managers at a World Heritage Site had to track fire, logging, roads and habitat loss across a large landscape hemmed in by farms.</p></div>
+   <div><h4>System</h4><p>A decision-support system that monitors infrastructure, fire, hydrology, forest change and habitat, with jaguar, puma and reptile records and connectivity modelling.</p></div>
+   <div><h4>Decision</h4><p>Where rangers patrol, where restoration goes, and what the park reports to UNESCO and its partners.</p></div>
+   <div><h4>Result</h4><p>Deployed across 185,000 hectares of protected and restored land, with forest managers trained to run it.</p></div>
+  </div>
+  <div class="links"><a class="btn" href="https://storymaps.arcgis.com/stories/21990ed529084151bbef48370782cc4f">Read the StoryMap: Biodiversity, a multiscalar approach</a></div>
+ </article>
+
+ <article class="case" id="nasa">
+  <header><h3>The metadata rules NASA's Earth science archive adopted</h3><div class="m"><b>Build a capability</b>Raytheon for NASA ESDIS, 2011 to 2013</div></header>
+  <figure><pre aria-label="Example of an ISO 19115-2 metadata record"><u>&lt;gmi:MI_Metadata&gt;</u>
+  <u>&lt;gmd:identificationInfo&gt;</u> … <u>&lt;/gmd:identificationInfo&gt;</u>
+  <u>&lt;gmi:acquisitionInformation&gt;</u>
+    <u>&lt;gmi:MI_AcquisitionInformation&gt;</u>
+      <u>&lt;gmi:platform&gt;</u>
+        <u>&lt;eos:EOS_Platform&gt;</u>
+          <u>&lt;gmi:identifier&gt;</u><i>Terra</i><u>&lt;/gmi:identifier&gt;</u>
+          <u>&lt;gmi:instrument&gt;</u><i>MODIS</i><u>&lt;/gmi:instrument&gt;</u>
+        <u>&lt;/eos:EOS_Platform&gt;</u>
+      <u>&lt;/gmi:platform&gt;</u>
+    <u>&lt;/gmi:MI_AcquisitionInformation&gt;</u>
+  <u>&lt;/gmi:acquisitionInformation&gt;</u>
+<u>&lt;/gmi:MI_Metadata&gt;</u></pre>
+  <figcaption>A simplified sketch of an ISO 19115-2 record with NASA's extension for platforms and instruments, shown to illustrate the kind of structure the work defined.</figcaption></figure>
+  <div class="beats">
+   <div><h4>Problem</h4><p>For data from every mission to be found and trusted by other systems, NASA's archive needed its metadata to meet ISO 19115-2.</p></div>
+   <div><h4>System</h4><p>ISO and OGC-compliant XML extensions, with conformance updates across the EOSDIS Core System, ECHO and Reverb, agreed through a weekly expert review group that Benjamin moderated.</p></div>
+   <div><h4>Decision</h4><p>How every NASA Earth science dataset describes itself to people and to machines.</p></div>
+   <div><h4>Result</h4><p>Adopted across NASA's Earth Science Data Systems and documented in a reference of more than 1,000 pages and 2,000 examples.</p></div>
+  </div>
+ </article>
+</div></section>
+
+<section id="how"><div class="w">
+ <h2>How an engagement runs</h2>
+ <p class="lede">The same four stages every time, whether the result is a model, a method or a proposal.</p>
+ <ol class="steps">
+  <li><b>Start from the decision</b><p>We agree who has to decide what, and what evidence would change their mind.</p></li>
+  <li><b>Choose sensors and method</b><p>We pick the data and the physics or model that fit the question, and write down why.</p></li>
+  <li><b>Build and validate</b><p>We build it in the open, check it against field data or known events, and state its limits.</p></li>
+  <li><b>Hand over and train</b><p>You get the code, the documentation and the training to run it without us.</p></li>
+ </ol>
+</div></section>
+
+<section id="about" class="about"><div class="w">
+ <div class="g">
+  <img loading="lazy" src="img/portrait.jpg" alt="Portrait of Benjamin White">
+  <div><h2>Who leads it</h2>
+   <p style="margin-top:18px">Benjamin White is a geographer and a Fellow of the Royal Geographical Society, with more than 25 years in Earth observation, GIS and GeoAI. He has built systems for NASA, the Forest Stewardship Council, UNESCO and USAID-funded programmes, and worked in more than 40 countries. He is based in New Orleans.</p>
+   <p>Engage the practice for a defined piece of work, or bring Benjamin in as an embedded lead. He is also open to a permanent senior role.</p>
+   <p><a class="btn" href="#cv">Read the CV</a></p></div>
+  <div><blockquote style="margin-top:0">“Combines deep technical expertise in geospatial and GIS with the rare ability to translate complex concepts into clear, accessible terms.”<cite>Former supervisor, ME&amp;A, Inc.</cite></blockquote></div>
+ </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="w">
+ <h2>Tell us what you need to decide</h2>
+ <p>Send a few lines about the decision, the place and the deadline. Benjamin replies personally. Email <a href="mailto:whitebenja@gmail.com">whitebenja@gmail.com</a>.</p>
+ <div class="btns ui"><a class="btn p" href="mailto:whitebenja@gmail.com?subject=Space%20to%20Decision%20enquiry">Email Benjamin</a><a class="btn" href="https://www.linkedin.com/in/benjawhite">LinkedIn</a><a class="btn" href="#cv">CV</a></div>
+</div></section>
+</main>
+<main id="cvpage" hidden>
+<section><div class="w">
+ <p class="ui"><a href="#home-top">Back to Space to Decision</a></p>
+ <h2 style="margin-top:18px">Benjamin White, FRGS</h2>
+ <p class="lede">Geographer. Earth observation, GIS and GeoAI lead. New Orleans, Louisiana.</p>
+ <div class="cvg">
+  <div><h3>Experience</h3>
+   <div class="cvr"><b>2025 to 2026</b><p>EO solution design consultant<span>Spatial Informatics Group (SIG-EMEA), Dublin. Wrote an ESA BASS wildfire-resilience pilot-demonstration proposal and designed its space-data architecture.</span></p></div>
+   <div class="cvr"><b>2023 to 2025</b><p>Technology Officer, Ecosystem Services<span>Forest Stewardship Council, Bonn. Wrote the EO Strategy 2025 to 2027, built the first Learning and Data Hub, defined the Ecosystem Services Index, and secured $500K in co-financing.</span></p></div>
+   <div class="cvr"><b>2021 to now</b><p>Director, Research and Innovation<span>Planet ASAP. Airborne and satellite sensing for conservation, including lidar habitat analysis and a biodiversity-credit model for the Louisiana Delta.</span></p></div>
+   <div class="cvr"><b>2021 to 2026</b><p>Director, Geospatial Technology Group, then Senior Advisor<span>ME&amp;A, Inc. Built the company's geospatial approach to monitoring and evaluation for USAID, USDA and World Bank programmes. Established ME&amp;A as an Esri Business Partner.</span></p></div>
+   <div class="cvr"><b>2009 to now</b><p>Chief Geographer and Global Programs Manager<span>Rede-Verde Conservation Network, Brazil. Decision support across 185,000 hectares around Iguaçu National Park.</span></p></div>
+   <div class="cvr"><b>2016 to 2017</b><p>Director, Knowledge Management<span>Terra Global Capital. Helped the SERVIR programme move from products to services.</span></p></div>
+   <div class="cvr"><b>2014 to 2019</b><p>Senior Fellow, Climate, Forests and the Environment<span>Integra, LLC. Soil carbon from NASA SMAP for REDD+ reporting, and evaluations in Zambia, Indonesia and Liberia.</span></p></div>
+   <div class="cvr"><b>2011 to 2013</b><p>Earth Observation Scientist<span>Raytheon for NASA ESDIS. Co-wrote ISO metadata extensions adopted across NASA's Earth Science Data Systems.</span></p></div>
+   <div class="cvr"><b>2005 to 2009</b><p>Earth System Science Fellow<span>NASA. Remote sensing of forest degradation at six World Heritage Sites.</span></p></div>
+   <div class="cvr"><b>1998 to 2007</b><p>Science Policy Officer<span>Global Land Cover Facility, University of Maryland. Open-data policy and partnerships, including a formal agreement with UNESCO.</span></p></div>
+  </div>
+  <div><h3>Education</h3>
+   <ul class="cvl"><li>PhD in Geography (in candidature), University of Maryland</li><li>MA Geography, University of Maryland, 2001</li><li>MA Philosophy of Science and Logic, KU Leuven, 1992</li><li>BA Philosophy, George Mason University, 1989</li></ul>
+   <h3>Recognition</h3>
+   <ul class="cvl"><li>Fellow, Royal Geographical Society</li><li>NASA Earth System Science Fellowship, 2005 to 2009</li><li>Esri User Conference Map Gallery, 2022</li></ul>
+   <h3>Tools and standards</h3>
+   <ul class="cvl"><li>Google Earth Engine, ArcGIS Pro and Enterprise, Python</li><li>Deep learning for imagery: U-Net, Siamese change detection, foundation-model embeddings</li><li>Radar, lidar, hyperspectral and optical data</li><li>ISO 19115, OGC, HAZUS, NERC FAC-003</li></ul>
+   <h3>More</h3>
+   <ul class="cvl"><li><a href="https://storymaps.arcgis.com/stories/75e0b2d152e54939b88ed1427f103ea5">About me StoryMap, with a map of where he has worked</a></li><li><a href="https://www.linkedin.com/in/benjawhite">LinkedIn</a></li><li><a href="mailto:whitebenja@gmail.com">whitebenja@gmail.com</a></li></ul>
+  </div>
+ </div>
+</div></section>
+</main>
+<footer><div class="w">Space to Decision is the practice of Benjamin White, FRGS, New Orleans, Louisiana. Satellite images on this site contain modified Copernicus Sentinel data (2025), processed for this site.</div></footer>
+
+<script>{
+// CV is a separate view on #cv
+const home=document.getElementById('home'),cvp=document.getElementById('cvpage'),hero=document.querySelector('.hero');
+function route(){const c=location.hash==='#cv';home.hidden=c;hero.hidden=c;cvp.hidden=!c;if(c)scrollTo(0,0);else if(location.hash.length>1){const t=document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView()}}
+addEventListener('hashchange',route);route();
+// before/after swipe
+const sw=document.getElementById('sw'),r=sw.querySelector('input');
+r.addEventListener('input',()=>sw.style.setProperty('--x',r.value+'%'));
+// live map embeds: load on request, fall back to a link where embedding is blocked
+let pending=null;
+document.addEventListener('securitypolicyviolation',e=>{if(pending&&/frame/.test(e.violatedDirective)){fail(pending);pending=null}});
+function fail(box){const u=box.dataset.u,t=box.dataset.t;box.textContent='';const p=document.createElement('p');p.append('This preview cannot show live maps. ');const a=document.createElement('a');a.href=u;a.textContent='Open the '+t+' in a new tab';p.append(a,'.');box.append(p)}
+for(const b of document.querySelectorAll('[data-live]'))b.addEventListener('click',()=>{
+ const box=b.closest('.case').querySelector('.live');box.dataset.u=b.dataset.live;box.dataset.t=b.dataset.t;box.classList.add('on');box.textContent='';
+ const f=document.createElement('iframe');f.title=b.dataset.t;f.loading='lazy';f.allow='fullscreen';pending=box;f.src=b.dataset.live;box.append(f);
+ box.scrollIntoView({block:'nearest'});
+});
+}</script>
+</body></html>
